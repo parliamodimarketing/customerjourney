@@ -1,706 +1,192 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Journey Builder</title>
-<meta name="description" content="Trace a purchase, touchpoint by touchpoint: physical, digital or both, who owned it, how it felt — and what brand it adds up to.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your project, step by step</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
-/* A field notebook: six stops of a purchase, cards you pin on each, then the page turns and tells you what brand they add up to. */
-:root {
-  --paper: #F4EFE5; --sheet: #FBF8F1; --ink: #1B1A17; --muted: #6C655A; --line: #D8CEBC;
-  --green: #194D36; --green-soft: #E1E9DF; --coral: #D9472D; --coral-soft: #F7E0D7;
-  --gold: #A97C14; --gold-soft: #F3E7C6; --grey: #7D766B; --grey-soft: #E9E4DA;
-  --display: "Archivo Black", "Arial Black", Impact, sans-serif;
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --ui: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #121818; --sheet: #1A2223; --ink: #EDE7DC; --muted: #A69E91; --line: #33403E;
-  --green: #84C7A4; --green-soft: #1D372D; --coral: #F2806A; --coral-soft: #3A231F;
-  --gold: #E2B955; --gold-soft: #3A3120; --grey: #A9A194; --grey-soft: #2A302F; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --paper: #121818; --sheet: #1A2223; --ink: #EDE7DC; --muted: #A69E91; --line: #33403E;
-  --green: #84C7A4; --green-soft: #1D372D; --coral: #F2806A; --coral-soft: #3A231F;
-  --gold: #E2B955; --gold-soft: #3A3120; --grey: #A9A194; --grey-soft: #2A302F; color-scheme: dark }
-* { box-sizing: border-box }
-html, body { margin: 0 }
-body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.5 }
-[hidden] { display: none !important }
-.wrap { max-width: 1120px; margin: 0 auto; padding-block: max(22px, env(safe-area-inset-top, 0px)) 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-header.top { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; justify-content: space-between; border-bottom: 1.5px solid var(--ink); padding-bottom: 12px }
-.kicker { font-family: var(--ui); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--coral) }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6vw, 56px); line-height: .95; margin: 6px 0 0 }
-h1 em { font-family: var(--serif); font-style: italic; color: var(--green) }
-h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.05; margin: 0 0 6px }
-h2 em { font-family: var(--serif); font-style: italic; color: var(--coral); font-weight: 400 }
-h3 { font-family: var(--ui); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; color: var(--muted) }
-p.lede { font-size: 19px; max-width: 46em; margin: 4px 0 22px; color: var(--ink) }
-.muted { color: var(--muted) }
-small, .small { font-size: 14px }
-nav.tabs { display: flex; flex-wrap: wrap; border: 1.5px solid var(--ink) }
-nav.tabs button { border: 0; border-right: 1.5px solid var(--ink) }
-nav.tabs button:last-child { border-right: 0 }
-nav.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper) }
-button { font-family: var(--ui); font-weight: 600; font-size: 14px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 0; cursor: pointer; line-height: 1.2 }
-button:hover { background: var(--sheet) }
-button.solid { background: var(--ink); color: var(--paper) }
-button.solid:hover { opacity: .9; background: var(--ink) }
-button.link { border: 0; padding: 4px 6px; text-decoration: underline; text-underline-offset: 3px; color: var(--muted); background: none }
-button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px }
-section.view { padding-top: 26px }
-.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px }
-label.f { display: block; font-family: var(--ui); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px }
-label.f span { font-family: var(--serif); text-transform: none; letter-spacing: 0; font-weight: 400; font-style: italic; color: var(--muted); font-size: 15px }
-input[type=text], textarea { width: 100%; font-family: var(--serif); font-size: 17px; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--line); border-radius: 0; padding: 10px 12px }
-textarea { min-height: 64px; resize: vertical }
-.panel { background: var(--sheet); border: 1.5px solid var(--ink); padding: 18px }
-.note { border-left: 4px solid var(--coral); padding: 4px 0 4px 14px; margin: 18px 0; max-width: 46em }
-
-/* The six stops */
-.stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
-@media (max-width: 900px) { .stops { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
-@media (max-width: 600px) { .stops { grid-template-columns: 1fr } }
-.stop { background: var(--sheet); border: 1.5px solid var(--ink); display: flex; flex-direction: column; min-width: 0 }
-.stop > header { padding: 12px 14px 10px; border-bottom: 1.5px solid var(--ink); display: flex; gap: 10px; align-items: baseline }
-.stop .num { font-family: var(--display); font-size: 26px; line-height: 1; color: var(--coral) }
-.stop .name { font-family: var(--display); font-size: 19px; line-height: 1.1 }
-.stop .q { font-style: italic; color: var(--muted); font-size: 15px; display: block }
-.stop .body { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 1 }
-.empty { font-style: italic; color: var(--muted); font-size: 15px; padding: 4px 2px }
-
-.tp { border: 1.5px solid var(--line); background: var(--paper); padding: 10px 10px 8px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; position: relative }
-.tp[data-own=we] { border-left: 6px solid var(--green) }
-.tp[data-own=partner] { border-left: 6px solid var(--gold) }
-.tp[data-own=customer] { border-left: 6px solid var(--grey) }
-.tp[data-own=others] { border-left: 6px solid var(--coral) }
-.tp .t { font-weight: 600; line-height: 1.25; overflow-wrap: anywhere }
-.tp .face { font-size: 22px; line-height: 1 }
-.tp .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
-.tp .nt { grid-column: 1 / -1; font-size: 14px; color: var(--muted); font-style: italic; overflow-wrap: anywhere }
-.tp .acts { grid-column: 1 / -1; display: flex; gap: 2px; justify-content: flex-end; margin-top: 2px }
-.tp .acts button { border: 0; padding: 3px 7px; font-size: 13px; color: var(--muted); background: none }
-.tp .acts button:hover { color: var(--ink); text-decoration: underline }
-.chip { font-family: var(--ui); font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 7px; border: 1.5px solid currentColor; line-height: 1.4 }
-.chip.we { color: var(--green) } .chip.partner { color: var(--gold) } .chip.customer { color: var(--grey) } .chip.others { color: var(--coral) }
-.chip.ch { color: var(--ink); border-color: var(--line) }
-
-.add { border-style: dashed; color: var(--muted); width: 100%; text-align: left }
-.add:hover { color: var(--ink) }
-
-/* The touchpoint form */
-form.tpf { border: 1.5px solid var(--ink); background: var(--paper); padding: 12px; display: flex; flex-direction: column; gap: 12px }
-.seg { display: flex; flex-wrap: wrap; gap: 6px }
-.seg button { padding: 6px 10px; font-size: 13px; border-color: var(--line) }
-.seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper) }
-.seg.own button[aria-pressed="true"][data-v=we] { background: var(--green); border-color: var(--green); color: var(--paper) }
-.seg.own button[aria-pressed="true"][data-v=partner] { background: var(--gold); border-color: var(--gold); color: var(--paper) }
-.seg.own button[aria-pressed="true"][data-v=customer] { background: var(--grey); border-color: var(--grey); color: var(--paper) }
-.seg.own button[aria-pressed="true"][data-v=others] { background: var(--coral); border-color: var(--coral); color: var(--paper) }
-.seg.own button small { display: block; font-weight: 400; font-size: 11px; letter-spacing: .04em; opacity: .85 }
-.seg.feel button { font-size: 22px; padding: 4px 9px; line-height: 1.1 }
-.seg.feel button small { display: block; font-family: var(--ui); font-size: 10px; letter-spacing: .04em }
-.fl { font-family: var(--ui); font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px }
-form.tpf .err { color: var(--coral); font-size: 14px; font-family: var(--ui) }
-
-/* Legend */
-.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 18px; font-family: var(--ui); font-size: 13px }
-.legend b { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px }
-
-/* Analysis */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; border: 1.5px solid var(--ink); background: var(--sheet); margin-bottom: 26px }
-.kpi { padding: 14px 16px; border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line) }
-.kpi .v { font-family: var(--display); font-size: 34px; line-height: 1 }
-.kpi .l { font-family: var(--ui); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 6px }
-.kpi .s { font-size: 14px; color: var(--muted); font-style: italic }
-.block { margin: 0 0 30px }
-.curve-wrap { background: var(--sheet); border: 1.5px solid var(--ink); padding: 10px 6px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch }
-@media (max-width: 700px) { .curve-wrap svg { min-width: 680px } .curve-hint { display: block !important } }
-.curve-wrap svg { display: block; width: 100%; height: auto }
-.curve-wrap svg text { font-family: var(--ui) }
-.bars { display: flex; flex-direction: column; gap: 10px }
-.bar { display: grid; grid-template-columns: 150px 1fr 110px; gap: 10px; align-items: center; font-family: var(--ui); font-size: 14px }
-@media (max-width: 600px) { .bar { grid-template-columns: 1fr 90px } .bar .track { grid-column: 1 / -1; order: 3 } }
-.bar .lab { font-weight: 700 }
-.bar .lab small { display: block; font-weight: 400; color: var(--muted); font-size: 12px }
-.track { height: 18px; background: var(--grey-soft); position: relative }
-.track i { position: absolute; inset: 0 auto 0 0; display: block }
-.bar .val { text-align: right; color: var(--muted) }
-.mix { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px }
-@media (max-width: 600px) { .mix { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
-.mix .col { font-family: var(--ui); font-size: 12px; text-align: center }
-.mix .stack { height: 96px; display: flex; flex-direction: column-reverse; border: 1.5px solid var(--ink); background: var(--sheet); margin-bottom: 6px }
-.mix .stack i { display: block }
-.acts-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px }
-.act { border: 1.5px solid var(--ink); background: var(--sheet); padding: 14px }
-.act h4 { font-family: var(--display); font-weight: 400; font-size: 20px; margin: 0 0 2px }
-.act .who { font-family: var(--ui); font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase }
-.act ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px }
-.act li { margin-bottom: 6px }
-.act[data-own=we] { border-top: 6px solid var(--green) } .act[data-own=we] .who { color: var(--green) }
-.act[data-own=partner] { border-top: 6px solid var(--gold) } .act[data-own=partner] .who { color: var(--gold) }
-.act[data-own=customer] { border-top: 6px solid var(--grey) } .act[data-own=customer] .who { color: var(--grey) }
-.act[data-own=others] { border-top: 6px solid var(--coral) } .act[data-own=others] .who { color: var(--coral) }
-.idimg { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink) }
-@media (max-width: 640px) { .idimg { grid-template-columns: 1fr } }
-.idimg > div { padding: 22px 20px }
-.idimg .id { background: var(--green); color: #F4EFE5 }
-.idimg .im { background: var(--coral); color: #F4EFE5 }
-.idimg .big { font-family: var(--display); font-size: clamp(26px, 4vw, 38px); line-height: 1 }
-.idimg .sub { font-style: italic; margin: 6px 0 14px; opacity: .92 }
-.idimg .words { font-size: 21px; font-weight: 600; min-height: 1.5em }
-.idimg input { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.55); color: #fff }
-.idimg input::placeholder { color: rgba(255,255,255,.75) }
-.strip { background: var(--ink); color: var(--paper); font-style: italic; font-size: 20px; text-align: center; padding: 14px 16px; margin-top: -1.5px }
-.qs { counter-reset: q; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 50em }
-.qs li { counter-increment: q; padding-left: 40px; position: relative }
-.qs li::before { content: counter(q); position: absolute; left: 0; top: -2px; font-family: var(--display); font-size: 24px; color: var(--coral) }
-footer { margin-top: 44px; border-top: 1.5px solid var(--ink); padding-top: 14px; font-size: 14px; color: var(--muted) }
-footer a { color: inherit }
-.toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); font-family: var(--ui); font-size: 14px; padding: 10px 16px; z-index: 9 }
-.confirm { border: 1.5px solid var(--coral); background: var(--coral-soft); padding: 12px 14px; margin-top: 12px }
-@media print {
-  nav.tabs, .no-print, .tp .acts, .add, footer .no-print { display: none !important }
-  body { background: #fff } section.view { display: block !important; break-before: page }
-}
-</style>
-</head>
-<body>
+/* VOICE: a calm field guide from the teacher — one step at a time.
+   IDEA: the course's own paper and inks; a trail of eleven steps from "choose your brand" to "your 15 minutes".
+   PICTURE: the trail itself — three phases (analyze, create, deliver) as a numbered path that fills as you go.
+   COLOUR and TYPE: course paper, forest green, coral accent; Archivo Black titles, Source Serif body, Archivo UI.
+   LAYOUT: trail on the left, the step on the right; stacks below 820px. */
+:root{color-scheme:light;--paper:#F4EFE5;--sheet:#FBF8F1;--ink:#1B1A17;--muted:#6C655A;--line:#D8CEBC;--green:#194D36;--green-soft:#E1E9DF;--coral:#D9472D;--coral-soft:#F7E0D7;--gold:#A97C14;--gold-soft:#F3E7C6;
+--display:"Archivo Black","Arial Black",sans-serif;--serif:"Source Serif 4",Georgia,serif;--ui:"Archivo","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--paper:#121818;--sheet:#1A2223;--ink:#EDE7DC;--muted:#A69E91;--line:#33403E;--green:#84C7A4;--green-soft:#1D372D;--coral:#F2806A;--coral-soft:#3A231F;--gold:#E2B955;--gold-soft:#3A3120}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#121818;--sheet:#1A2223;--ink:#EDE7DC;--muted:#A69E91;--line:#33403E;--green:#84C7A4;--green-soft:#1D372D;--coral:#F2806A;--coral-soft:#3A231F;--gold:#E2B955;--gold-soft:#3A3120}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:26px max(4vw,16px) 60px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+.kicker{font:700 12px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
+h1{font:400 clamp(30px,5vw,48px)/1 var(--display);margin:6px 0 0}
+h1 em{font-family:var(--serif);font-style:italic;color:var(--green)}
+.bar{width:min(320px,100%)}
+.bar .t{font:600 13px var(--ui);color:var(--muted);margin-bottom:6px}
+.bar .tr{height:8px;background:var(--line)}.bar .fi{height:8px;background:var(--coral);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+nav.trail{position:sticky;top:14px}
+@media(max-width:820px){nav.trail{position:static}}
+.phase{font:700 11px var(--ui);letter-spacing:.16em;text-transform:uppercase;margin:14px 0 6px;color:var(--muted)}
+.phase:first-child{margin-top:0}
+.stepbtn{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-left:3px solid var(--line);padding:8px 8px 8px 10px;font:600 14px/1.25 var(--ui);color:var(--ink);cursor:pointer;min-height:44px}
+.stepbtn:hover{background:var(--sheet)}
+.stepbtn .n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:400 12px var(--display)}
+.stepbtn.done .n{background:var(--green);border-color:var(--green);color:var(--paper)}
+.stepbtn.on{border-left-color:var(--coral);background:var(--sheet)}
+.stepbtn.on .n{border-color:var(--coral);color:var(--coral)}
+.stepbtn.done.on .n{color:var(--paper);background:var(--coral);border-color:var(--coral)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--sheet);border:1.5px solid var(--ink)}
+.card .head{padding:22px 26px 18px;border-bottom:1.5px solid var(--ink)}
+.card .head.analyze{background:var(--green-soft)}.card .head.create{background:var(--gold-soft)}.card .head.deliver{background:var(--coral-soft)}.card .head.start,.card .head.present{background:var(--paper)}
+.card h2{font:400 clamp(26px,3.4vw,36px)/1.05 var(--display);margin:6px 0 8px;text-wrap:balance}
+.card .why{font-style:italic;color:var(--muted);margin:0;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font:700 11px var(--ui);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 8px}
+.tag.c{border-color:var(--coral);color:var(--coral)}
+.body{padding:22px 26px;display:grid;gap:22px}
+h3{font:700 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0 0 8px}
+ol.do{margin:0;padding-left:22px}ol.do li{margin:5px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools a{font:600 14px var(--ui);color:var(--green);border:1.5px solid var(--green);padding:8px 12px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.tools a:hover{background:var(--green);color:var(--paper)}
+.tools span.t{font:600 14px var(--ui);border:1.5px dashed var(--line);padding:8px 12px;color:var(--muted)}
+details.pr{border-left:3px solid var(--coral);background:var(--paper)}
+details.pr summary{cursor:pointer;padding:10px 12px;font:600 14px var(--ui);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.pr summary::after{content:"Show";color:var(--coral)}details.pr[open] summary::after{content:"Hide"}
+details.pr pre{margin:0;padding:0 12px 10px;white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.cp{margin:0 12px 12px}
+.fact{border:1.5px dashed var(--green);padding:12px 14px;font-size:15px}
+.hack{margin-top:8px;font:600 14px var(--ui);color:var(--coral)}.hack b{font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
+.short{margin-top:4px;font:500 13.5px var(--ui);color:var(--ink,#222);opacity:.75}
+.uni{background:var(--coral-soft);border-left:4px solid var(--coral);padding:12px 14px;font-size:15.5px}.uni b{display:block;font:700 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:4px}
+.out{background:var(--gold-soft);border-left:4px solid var(--gold);padding:12px 14px}
+.out b{font-family:var(--ui)}
+textarea{width:100%;min-height:110px;font:16px/1.5 var(--serif);background:var(--paper);color:var(--ink);border:1.5px solid var(--line);padding:10px 12px;resize:vertical}
+.note{font:13px var(--ui);color:var(--muted);margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:0 26px 24px;flex-wrap:wrap}
+button.b{font:600 15px var(--ui);border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+button.b:hover{background:var(--ink);color:var(--paper)}
+button.b.p{background:var(--coral);border-color:var(--coral);color:#fff}button.b.p:hover{filter:brightness(.92)}
+label.chk{display:flex;gap:10px;align-items:center;font:600 15px var(--ui);cursor:pointer}
+label.chk input{width:22px;height:22px;accent-color:var(--green)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.five{grid-template-columns:1fr 1fr}}
+.five div{background:var(--paper);border:1px solid var(--line);padding:10px}
+.five b{font:400 14px var(--display);display:block;color:var(--green)}
+.five span{font-size:14px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font:14px var(--ui);padding:9px 16px}
+footer{margin-top:28px;font:13px var(--ui);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
 <div class="wrap">
-  <header class="top">
-    <div>
-      <div class="kicker">Retail &amp; Digital Marketing · Argentina 2026</div>
-      <h1>Journey <em>Builder</em></h1>
-    </div>
-    <nav class="tabs" role="tablist" aria-label="Steps">
-      <button role="tab" data-view="purchase" aria-selected="true">1 · The purchase</button>
-      <button role="tab" data-view="journey" aria-selected="false">2 · The journey</button>
-      <button role="tab" data-view="analysis" aria-selected="false">3 · What it says</button>
-    </nav>
-  </header>
-
-  <!-- 1 · THE PURCHASE -->
-  <section class="view" id="v-purchase" role="tabpanel">
-    <h2>Trace a purchase. <em>Find the brand.</em></h2>
-    <p class="lede">Every purchase is a journey: part physical, part digital. Each moment where you meet the brand is a touchpoint. Add them all up — that's the brand. Start with one purchase: yours, or your customer's.</p>
-    <div class="grid2">
-      <div>
-        <label class="f" for="f-what">What was bought <span>— product and brand</span></label>
-        <input type="text" id="f-what" placeholder="e.g. running sneakers from a sports brand" maxlength="120">
-      </div>
-      <div>
-        <label class="f" for="f-who">Who bought it <span>— you, or a customer you know</span></label>
-        <input type="text" id="f-who" placeholder="e.g. me · or: a 30-year-old runner in Palermo" maxlength="120">
-      </div>
-    </div>
-    <div style="margin-top:18px">
-      <label class="f" for="f-design">The promise <span>— three words the brand uses about itself</span></label>
-      <input type="text" id="f-design" placeholder="e.g. fast · expert · on your side" maxlength="120">
-      <p class="small muted" style="margin:6px 0 0">Look at its website, its ads, what the salesperson said. Is the brand yours? Write the experience you want to design. At the end you'll compare it with the experience that was actually lived.</p>
-    </div>
-    <div class="row" style="margin-top:24px">
-      <button class="solid" data-go="journey">Trace the journey →</button>
-      <button id="b-example">Load the sneakers example</button>
-    </div>
-    <div class="note">
-      <strong>Six stops.</strong> Trigger · Search · Compare · Buy · Receive &amp; use · After. Not every journey uses all six, and real journeys loop back. Fill in what actually happened, not what should have.
-    </div>
-  </section>
-
-  <!-- 2 · THE JOURNEY -->
-  <section class="view" id="v-journey" role="tabpanel" hidden>
-    <h2>Every touchpoint, <em>stop by stop.</em></h2>
-    <p class="lede">For each touchpoint, say three things: was it physical, digital — or both at once? Who owned it? How did it feel?</p>
-    <div class="legend" aria-label="Who owns the touchpoint">
-      <span><b style="background:var(--green)"></b><strong>We</strong> · owned — design them</span>
-      <span><b style="background:var(--gold)"></b><strong>Partners</strong> · paid / partner — choose them well</span>
-      <span><b style="background:var(--grey)"></b><strong>The customer</strong> — make it easy</span>
-      <span><b style="background:var(--coral)"></b><strong>Everyone else</strong> · earned — influence them</span>
-    </div>
-    <div class="stops" id="stops"></div>
-    <div class="row" style="margin-top:22px">
-      <button class="solid" data-go="analysis">See what it says →</button>
-      <button data-go="purchase">← The purchase</button>
-    </div>
-  </section>
-
-  <!-- 3 · ANALYSIS -->
-  <section class="view" id="v-analysis" role="tabpanel" hidden>
-    <h2 id="a-title">What your journey <em>says.</em></h2>
-    <p class="lede" id="a-lede"></p>
-    <div id="a-empty" class="panel" hidden>
-      <p style="margin:0 0 12px">No touchpoints yet. Add a few in step 2 — or load the example to see how the analysis works.</p>
-      <div class="row"><button class="solid" data-go="journey">Go to the journey</button><button id="b-example2">Load the example</button></div>
-    </div>
-    <div id="a-full">
-      <div class="kpis" id="kpis"></div>
-
-      <div class="block">
-        <h3>The experience curve</h3>
-        <div class="curve-wrap" id="curve"></div>
-        <p class="small muted curve-hint" style="display:none;margin:4px 0 0">← swipe the curve →</p>
-        <div class="legend small" style="margin:8px 0 0"><span>■ Physical</span><span>● Digital</span><span>◆ Both</span><span class="muted">Colour = who owns it</span></div>
-        <p class="small muted" style="margin:6px 0 0" id="curve-note"></p>
-      </div>
-
-      <div class="grid2 block">
-        <div>
-          <h3>Who owns the journey</h3>
-          <div class="bars" id="owners"></div>
-        </div>
-        <div>
-          <h3>Physical · digital · both, stop by stop</h3>
-          <div class="mix" id="mix"></div>
-          <div class="legend small" style="margin:8px 0 0"><span><b style="background:var(--ink)"></b>Physical</span><span><b style="background:var(--coral)"></b>Both</span><span><b style="background:var(--line);outline:1.5px solid var(--ink)"></b>Digital</span></div>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>Where to act</h3>
-        <div class="acts-list" id="actions"></div>
-      </div>
-
-      <div class="block">
-        <h3>The promise · the experience lived</h3>
-        <div class="idimg">
-          <div class="id">
-            <div class="big">IDENTITY</div>
-            <div class="sub">The promise. Who the brand says it is.</div>
-            <div class="words" id="w-design"></div>
-          </div>
-          <div class="im">
-            <div class="big">IMAGE</div>
-            <div class="sub">The experience lived. Who the customer thinks it is.</div>
-            <label class="f" for="f-lived" style="color:#F4EFE5">Read the journey back. Three words for what was lived:</label>
-            <input type="text" id="f-lived" placeholder="e.g. great shoes · slow · hard to reach" maxlength="120">
-          </div>
-        </div>
-        <div class="strip">Every touchpoint closes the gap — or opens it.</div>
-      </div>
-
-    </div>
-
-    <div class="panel no-print" style="margin-top:8px">
-      <h3>Keep it</h3>
-      <div class="row">
-        <button id="b-copy" class="solid">Copy the summary</button>
-        <button id="b-print" data-top>Print / save as PDF</button>
-        <button id="b-save" data-top>Download the journey (.json)</button>
-        <label class="small" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1.5px solid var(--ink);padding:7px 12px;font-family:var(--ui);font-weight:600">Open a journey file<input type="file" id="f-open" accept=".json,application/json" style="display:none"></label>
-        <button id="b-reset" class="link">Start over</button>
-      </div>
-      <div id="reset-confirm" class="confirm" hidden>
-        Clear this journey? It can't be undone.
-        <div class="row" style="margin-top:8px"><button class="solid" id="b-reset-yes">Yes, clear it</button><button id="b-reset-no">Keep it</button></div>
-      </div>
-      <p class="small muted" style="margin:10px 0 0">Your journey stays in this browser only. Nothing is sent anywhere.</p>
-    </div>
-  </section>
-
-  <footer>
-    Touchpoint owners: Lemon &amp; Verhoef, “Understanding Customer Experience Throughout the Customer Journey”, <em>Journal of Marketing</em>, 2016 · owned / paid / earned: the classic media model · peak-end rule: Kahneman et al., <em>Psychological Science</em>, 1993.<br>
-    Barbara Lorenzini · Retail &amp; Digital Marketing — from point of sale to point of experience · Master Unibo Buenos Aires
-  </footer>
+<header>
+ <div><div class="kicker">Your project</div><h1>STEP <em>by</em> STEP</h1><div class="hack"><b>Hackathon</b> Friday 12:00 → Saturday 12:00</div><div class="short">Short on time? Steps 5, 8, 9, 10 and 11 are the ones the board will judge.</div></div>
+ <div class="bar"><div class="t" id="prog">0 of 12 steps done</div><div class="tr"><div class="fi" id="fill"></div></div></div>
+</header>
+<div class="grid">
+ <nav class="trail" id="trail" aria-label="Steps"></nav>
+ <main id="main" aria-live="polite"></main>
 </div>
-<div class="toast" id="toast" role="status" hidden></div>
-
+<footer><span>Analyze the value → create the value → deliver the value. Improve your brand's digital situation.</span><span>Barbara Lorenzini · Università di Bologna</span></footer>
+</div>
+<div class="toast" id="toast" hidden></div>
 <script>
-(function () {
-  "use strict";
-  var STOPS = [
-    { k: "trigger", n: "Trigger", q: "What made you start looking?" },
-    { k: "search",  n: "Search",  q: "Where did you look?" },
-    { k: "compare", n: "Compare", q: "What did you weigh, and against what?" },
-    { k: "buy",     n: "Buy",     q: "Where and how did you pay?" },
-    { k: "use",     n: "Receive · use", q: "How did it arrive? How did it work?" },
-    { k: "after",   n: "After",   q: "What happened next?" }
-  ];
-  var OWN = {
-    we:       { n: "We",            tag: "Owned",          verb: "Design them",     c: "--green" },
-    partner:  { n: "Partners",      tag: "Paid · partner", verb: "Choose them well", c: "--gold" },
-    customer: { n: "The customer",  tag: "Theirs",         verb: "Make it easy",    c: "--grey" },
-    others:   { n: "Everyone else", tag: "Earned",         verb: "Influence them",  c: "--coral" }
-  };
-  var CHN = { P: "Physical", D: "Digital", B: "Both" };
-  var CHL = { P: "physical", D: "digital", B: "physical + digital" };
-  var FACES = { "-2": "😣", "-1": "🙁", "0": "😐", "1": "🙂", "2": "😍" };
-  var FEELN = { "-2": "awful", "-1": "bad", "0": "neutral", "1": "good", "2": "great" };
-  var KEY = "journey-builder-v1";
-
-  var state = blank();
-  var editing = null; // {stop, id|null}
-
-  function blank() { return { what: "", who: "", design: "", lived: "", tps: [] }; }
-  function uid() { return Math.random().toString(36).slice(2, 9); }
-  function $(s, r) { return (r || document).querySelector(s); }
-  function el(tag, attrs, kids) {
-    var e = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function (k) {
-      if (k === "text") e.textContent = attrs[k];
-      else if (k === "html") e.innerHTML = attrs[k];
-      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]);
-      else e.setAttribute(k, attrs[k]);
-    });
-    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
-    return e;
-  }
-  function cssv(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-  function toast(msg) { var t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function () { t.hidden = true; }, 2200); }
-
-  /* storage: a convenience only */
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.tps)) state = clean(s); } catch (e) {} }
-  function clean(s) {
-    var o = blank();
-    ["what", "who", "design", "lived"].forEach(function (k) { o[k] = typeof s[k] === "string" ? s[k].slice(0, 200) : ""; });
-    o.tps = (s.tps || []).filter(function (t) { return t && STOPS.some(function (x) { return x.k === t.stop; }); }).map(function (t) {
-      return { id: String(t.id || uid()), stop: t.stop, name: String(t.name || "").slice(0, 140), ch: t.ch === "D" ? "D" : t.ch === "B" ? "B" : "P",
-        own: OWN[t.own] ? t.own : "we", feel: Math.max(-2, Math.min(2, parseInt(t.feel, 10) || 0)), note: String(t.note || "").slice(0, 300) };
-    });
-    return o;
-  }
-
-  var EXAMPLE = {
-    what: "Running sneakers from a sports brand", who: "Me", design: "fast · expert · on your side", lived: "",
-    tps: [
-      ["trigger", "A friend's post after her first 10K", "D", "others", 1, "I wanted that feeling — and those shoes."],
-      ["trigger", "My old shoes gave up", "P", "customer", 0, ""],
-      ["search", "Google: “best running shoes for beginners”", "D", "others", 0, "Lots of lists, all different."],
-      ["search", "Reviews and a YouTube test", "D", "others", 1, ""],
-      ["search", "Asked an AI which model fits flat feet", "D", "others", 1, "It named the brand — citing reviews, not the brand's site."],
-      ["compare", "The brand's website: sizes and prices", "D", "we", 1, ""],
-      ["compare", "Tried them on in the store; the assistant checked my size on the app", "B", "we", 2, "Then she watched me run on the treadmill."],
-      ["buy", "Ordered online to get 6 cuotas sin interés", "D", "partner", 1, "The bank's promo made the decision."],
-      ["buy", "Checkout asked me to sign up first", "D", "we", -1, ""],
-      ["use", "Courier two days late, no updates", "P", "partner", -2, "I blamed the brand, not the courier."],
-      ["use", "Unboxing: tissue paper, a note, a running plan", "P", "we", 2, ""],
-      ["use", "First run", "P", "customer", 1, ""],
-      ["after", "Support chat about a size change: a bot, in circles", "D", "we", -1, ""],
-      ["after", "Bought online, exchanged in store in five minutes", "B", "we", 2, "That's what I tell people about."]
-    ].map(function (a) { return { id: uid(), stop: a[0], name: a[1], ch: a[2], own: a[3], feel: a[4], note: a[5] }; })
-  };
-
-  /* ---------- views ---------- */
-  var VIEWS = ["purchase", "journey", "analysis"];
-  function show(v) {
-    if (VIEWS.indexOf(v) < 0) v = "purchase";
-    VIEWS.forEach(function (x) {
-      $("#v-" + x).hidden = x !== v;
-      var b = document.querySelector('nav.tabs [data-view="' + x + '"]'); b.setAttribute("aria-selected", x === v ? "true" : "false");
-    });
-    if (v === "journey") renderStops();
-    if (v === "analysis") renderAnalysis();
-    if (location.hash.slice(1) !== v) { try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; } }
-    window.scrollTo(0, 0);
-  }
-  document.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.view); }); });
-  document.addEventListener("click", function (e) { var g = e.target.closest("[data-go]"); if (g) show(g.dataset.go); });
-  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
-
-  /* ---------- step 1 ---------- */
-  function bindField(id, key) {
-    var i = $(id);
-    i.addEventListener("input", function () { state[key] = i.value; save(); });
-  }
-  bindField("#f-what", "what"); bindField("#f-who", "who"); bindField("#f-design", "design"); bindField("#f-lived", "lived");
-  function fillFields() { $("#f-what").value = state.what; $("#f-who").value = state.who; $("#f-design").value = state.design; $("#f-lived").value = state.lived; }
-  function loadExample() {
-    state = clean(JSON.parse(JSON.stringify(EXAMPLE))); save(); fillFields(); toast("Example loaded: running sneakers"); show("journey");
-  }
-  $("#b-example").addEventListener("click", loadExample);
-  $("#b-example2").addEventListener("click", loadExample);
-
-  /* ---------- step 2 ---------- */
-  function tpsOf(stop) { return state.tps.filter(function (t) { return t.stop === stop; }); }
-  function renderStops() {
-    var box = $("#stops"); box.innerHTML = "";
-    STOPS.forEach(function (s, i) {
-      var body = el("div", { class: "body" });
-      var list = tpsOf(s.k);
-      if (!list.length && !(editing && editing.stop === s.k)) body.appendChild(el("div", { class: "empty", text: "No touchpoints yet." }));
-      list.forEach(function (t, j) {
-        if (editing && editing.id === t.id) { body.appendChild(form(s.k, t)); return; }
-        body.appendChild(card(t, j));
-      });
-      if (editing && editing.stop === s.k && !editing.id) body.appendChild(form(s.k, null));
-      else body.appendChild(el("button", { class: "add", type: "button", text: "+ Add a touchpoint", onclick: function () { editing = { stop: s.k, id: null }; renderStops(); focusForm(); } }));
-      box.appendChild(el("article", { class: "stop", "aria-label": s.n }, [
-        el("header", null, [el("span", { class: "num", text: String(i + 1) }), el("div", null, [el("span", { class: "name", text: s.n }), el("span", { class: "q", text: s.q })])]),
-        body
-      ]));
-    });
-  }
-  function focusForm() { setTimeout(function () { var i = $("form.tpf input[name=name]"); if (i) i.focus(); }, 0); }
-  function card(t, j) {
-    var o = OWN[t.own];
-    return el("div", { class: "tp", "data-own": t.own }, [
-      el("div", { class: "t", text: t.name }),
-      el("div", { class: "face", title: FEELN[t.feel], "aria-label": "Felt " + FEELN[t.feel], text: FACES[t.feel] }),
-      el("div", { class: "meta" }, [el("span", { class: "chip ch", text: t.ch === "B" ? "Physical + digital" : CHN[t.ch] }), el("span", { class: "chip " + t.own, text: o.n + " · " + o.tag })]),
-      t.note ? el("div", { class: "nt", text: t.note }) : null,
-      el("div", { class: "acts" }, [
-        j > 0 ? el("button", { type: "button", "aria-label": "Move up", text: "↑ up", onclick: function () { move(t.id); } }) : null,
-        el("button", { type: "button", text: "Edit", onclick: function () { editing = { stop: t.stop, id: t.id }; renderStops(); focusForm(); } })
-      ])
-    ]);
-  }
-  function move(id) {
-    var i = state.tps.findIndex(function (t) { return t.id === id; }); var t = state.tps[i];
-    for (var k = i - 1; k >= 0; k--) if (state.tps[k].stop === t.stop) { state.tps[i] = state.tps[k]; state.tps[k] = t; break; }
-    save(); renderStops();
-  }
-  function seg(cls, name, opts, val) {
-    var wrap = el("div", { class: "seg " + cls, role: "group" });
-    opts.forEach(function (o) {
-      var b = el("button", { type: "button", "data-v": o.v, "aria-pressed": String(String(o.v) === String(val)), html: o.h });
-      b.addEventListener("click", function () { wrap.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); wrap.dataset.val = o.v; });
-      wrap.appendChild(b);
-    });
-    wrap.dataset.val = val == null ? "" : val; wrap.dataset.name = name;
-    return wrap;
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function form(stop, t) {
-    var f = el("form", { class: "tpf", novalidate: "" });
-    var name = el("input", { type: "text", name: "name", maxlength: "140", placeholder: "e.g. a review on Google · the store window · the courier", value: t ? t.name : "" });
-    var ch = seg("ch", "ch", [{ v: "P", h: "Physical" }, { v: "D", h: "Digital" }, { v: "B", h: "Both" }], t ? t.ch : null);
-    var own = seg("own", "own", Object.keys(OWN).map(function (k) { return { v: k, h: esc(OWN[k].n) + "<small>" + esc(OWN[k].tag) + "</small>" }; }), t ? t.own : null);
-    var feel = seg("feel", "feel", [-2, -1, 0, 1, 2].map(function (v) { return { v: v, h: FACES[v] + "<small>" + FEELN[v] + "</small>" }; }), t ? t.feel : null);
-    var note = el("input", { type: "text", name: "note", maxlength: "300", placeholder: "Optional: what happened?", value: t ? t.note : "" });
-    var err = el("div", { class: "err", role: "alert" });
-    f.appendChild(el("div", null, [el("div", { class: "fl", text: "The touchpoint" }), name]));
-    f.appendChild(el("div", null, [el("div", { class: "fl", text: "Physical, digital — or both?" }), ch]));
-    f.appendChild(el("div", null, [el("div", { class: "fl", text: "Who owns it?" }), own]));
-    f.appendChild(el("div", null, [el("div", { class: "fl", text: "How did it feel?" }), feel]));
-    f.appendChild(el("div", null, [el("div", { class: "fl", text: "Note" }), note]));
-    f.appendChild(err);
-    var row = el("div", { class: "row" }, [
-      el("button", { type: "submit", class: "solid", text: t ? "Save" : "Add" }),
-      el("button", { type: "button", text: "Cancel", onclick: function () { editing = null; renderStops(); } }),
-      t ? el("button", { type: "button", class: "link", text: "Delete", onclick: function () { state.tps = state.tps.filter(function (x) { return x.id !== t.id; }); editing = null; save(); renderStops(); } }) : null
-    ]);
-    f.appendChild(row);
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var miss = [];
-      if (!name.value.trim()) miss.push("a name");
-      if (!ch.dataset.val) miss.push("physical, digital or both");
-      if (!own.dataset.val) miss.push("who owns it");
-      if (feel.dataset.val === "") miss.push("how it felt");
-      if (miss.length) { err.textContent = "Still missing: " + miss.join(", ") + "."; return; }
-      var d = { stop: stop, name: name.value.trim(), ch: ch.dataset.val, own: own.dataset.val, feel: parseInt(feel.dataset.val, 10), note: note.value.trim() };
-      if (t) Object.assign(t, d); else { d.id = uid(); state.tps.push(d); }
-      editing = null; save(); renderStops();
-    });
-    return f;
-  }
-
-  /* ---------- step 3 ---------- */
-  function ordered() {
-    var out = [];
-    STOPS.forEach(function (s) { tpsOf(s.k).forEach(function (t) { out.push(t); }); });
-    return out;
-  }
-  function avg(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : 0; }
-  function fmt(x) { var r = Math.round(x * 10) / 10; return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(1); }
-  function pct(n, d) { return d ? Math.round(n / d * 100) : 0; }
-  function peakOf(list) {
-    var p = null;
-    list.forEach(function (t) { if (!p || Math.abs(t.feel) > Math.abs(p.feel) || (Math.abs(t.feel) === Math.abs(p.feel) && t.feel < p.feel)) p = t; });
-    return p;
-  }
-
-  function renderAnalysis() {
-    var list = ordered();
-    $("#a-title").innerHTML = state.what ? esc(state.what) + " — <em>what the journey says.</em>" : "What your journey <em>says.</em>";
-    $("#a-empty").hidden = list.length > 0; $("#a-full").hidden = list.length === 0;
-    if (!list.length) { $("#a-lede").textContent = ""; return; }
-    var phys = list.filter(function (t) { return t.ch === "P"; }).length;
-    var owned = list.filter(function (t) { return t.own === "we"; }).length;
-    var peak = peakOf(list), end = list[list.length - 1];
-    var both = list.filter(function (t) { return t.ch === "B"; }).length, dig = list.length - phys - both;
-    var stopsUsed = STOPS.filter(function (s) { return tpsOf(s.k).length; }).length;
-    $("#a-lede").textContent = list.length + " touchpoints across " + stopsUsed + " of 6 stops" + (state.who ? ", lived by " + state.who.toLowerCase().replace(/^me$/, "you") : "") + ". Added up, this is the brand — whatever the brand says about itself.";
-
-    var k = $("#kpis"); k.innerHTML = "";
-    [[String(list.length), "Touchpoints", stopsUsed + " of 6 stops"],
-     [phys + " · " + dig + " · " + both, "Physical · digital · both", both ? both + " touchpoints mix the two" : "none mixes the two"],
-     [pct(owned, list.length) + "%", "Owned by the brand", (list.length - owned) + " touchpoints it doesn't own"],
-     [FACES[peak.feel] + " " + FEELN[peak.feel], "The peak", "“" + peak.name + "” · " + OWN[peak.own].n],
-     [FACES[end.feel] + " " + FEELN[end.feel], "The end", "“" + end.name + "” · " + OWN[end.own].n]].forEach(function (x) {
-      k.appendChild(el("div", { class: "kpi" }, [el("div", { class: "v", text: x[0] }), el("div", { class: "l", text: x[1] }), el("div", { class: "s", text: x[2] })]));
-    });
-
-    renderCurve(list, peak, end);
-    $("#curve-note").textContent = "People remember an experience by its most intense moment and by how it ends — not by the average. Here the peak is “" + peak.name + "” (" + FEELN[peak.feel] + ", owner: " + OWN[peak.own].n.toLowerCase() + ") and the end is “" + end.name + "” (" + FEELN[end.feel] + ", owner: " + OWN[end.own].n.toLowerCase() + "). Who owns those two moments?";
-
-    var ob = $("#owners"); ob.innerHTML = "";
-    Object.keys(OWN).forEach(function (key) {
-      var sub = list.filter(function (t) { return t.own === key; });
-      var a = avg(sub.map(function (t) { return t.feel; }));
-      ob.appendChild(el("div", { class: "bar" }, [
-        el("div", { class: "lab", html: esc(OWN[key].n) + "<small>" + esc(OWN[key].tag) + " · " + esc(OWN[key].verb.toLowerCase()) + "</small>" }),
-        el("div", { class: "track" }, [el("i", { style: "width:" + pct(sub.length, list.length) + "%;background:var(" + OWN[key].c + ")" })]),
-        el("div", { class: "val", text: sub.length ? sub.length + " · " + FACES[Math.round(a)] : "—" })
-      ]));
-    });
-
-    var mx = $("#mix"); mx.innerHTML = "";
-    STOPS.forEach(function (s) {
-      var sub = tpsOf(s.k), p = sub.filter(function (t) { return t.ch === "P"; }).length, b = sub.filter(function (t) { return t.ch === "B"; }).length, d = sub.length - p - b;
-      var stack = el("div", { class: "stack", title: p + " physical · " + b + " both · " + d + " digital" });
-      if (sub.length) {
-        stack.appendChild(el("i", { style: "height:" + (p / sub.length * 100) + "%;background:var(--ink)" }));
-        stack.appendChild(el("i", { style: "height:" + (b / sub.length * 100) + "%;background:var(--coral)" }));
-        stack.appendChild(el("i", { style: "height:" + (d / sub.length * 100) + "%;background:var(--line)" }));
-      }
-      mx.appendChild(el("div", { class: "col" }, [stack, el("div", { text: s.n }), el("div", { class: "muted", text: sub.length ? p + "P · " + b + "B · " + d + "D" : "empty" })]));
-    });
-
-    renderActions(list, peak, end);
-    $("#w-design").textContent = state.design || "Not set — add it in step 1.";
-    $("#f-lived").value = state.lived;
-  }
-
-  function renderCurve(list, peak, end) {
-    var W = 1000, H = 330, L = 64, R = 20, T = 34, B = 54;
-    var n = list.length, iw = W - L - R, ih = H - T - B;
-    function x(i) { return L + (n === 1 ? iw / 2 : iw * (i + 0.5) / n); }
-    function y(v) { return T + ih * (2 - v) / 4; }
-    var ink = cssv("--ink"), line = cssv("--line"), muted = cssv("--muted"), sheet = cssv("--sheet"), coral = cssv("--coral");
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Experience curve: how each touchpoint felt, in order">';
-    // stop bands
-    var idx = 0;
-    STOPS.forEach(function (st, si) {
-      var c = tpsOf(st.k).length; if (!c) return;
-      var x0 = L + iw * idx / n, x1 = L + iw * (idx + c) / n;
-      if (si % 2 === 0) s += '<rect x="' + x0 + '" y="' + T + '" width="' + (x1 - x0) + '" height="' + ih + '" fill="' + line + '" opacity=".28"/>';
-      s += '<text x="' + ((x0 + x1) / 2) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + ink + '">' + esc(st.n) + '</text>';
-      idx += c;
-    });
-    [-2, -1, 0, 1, 2].forEach(function (v) {
-      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? muted : line) + '" stroke-width="' + (v === 0 ? 1.5 : 1) + '"' + (v === 0 ? ' stroke-dasharray="5 5"' : '') + '/>';
-      s += '<text x="' + (L - 12) + '" y="' + (y(v) + 7) + '" text-anchor="end" font-size="20">' + FACES[v] + '</text>';
-    });
-    var pts = list.map(function (t, i) { return x(i) + "," + y(t.feel); }).join(" ");
-    s += '<polyline points="' + pts + '" fill="none" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>';
-    list.forEach(function (t, i) {
-      var c = cssv(OWN[t.own].c), cx = x(i), cy = y(t.feel);
-      var title = '<title>' + esc(t.name) + ' · ' + CHL[t.ch] + ' · ' + esc(OWN[t.own].n) + ' · ' + FEELN[t.feel] + '</title>';
-      if (t.ch === "P") s += '<rect x="' + (cx - 10) + '" y="' + (cy - 10) + '" width="20" height="20" fill="' + c + '" stroke="' + sheet + '" stroke-width="2.5">' + title + '</rect>';
-      else if (t.ch === "B") s += '<polygon points="' + cx + ',' + (cy - 14) + ' ' + (cx + 14) + ',' + cy + ' ' + cx + ',' + (cy + 14) + ' ' + (cx - 14) + ',' + cy + '" fill="' + c + '" stroke="' + sheet + '" stroke-width="2.5">' + title + '</polygon>';
-      else s += '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="' + c + '" stroke="' + sheet + '" stroke-width="2.5">' + title + '</circle>';
-    });
-    function tag(t, label, dy) {
-      var i = list.indexOf(t), cx = x(i), cy = y(t.feel) + dy;
-      var w = label.length * 9.5 + 16;
-      var tx = Math.max(L + w / 2, Math.min(W - R - w / 2, cx));
-      s += '<rect x="' + (tx - w / 2) + '" y="' + (cy - 15) + '" width="' + w + '" height="24" fill="' + coral + '"/>';
-      s += '<text x="' + tx + '" y="' + (cy + 3) + '" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff">' + label + '</text>';
-    }
-    var up = function (t) { return -24; };
-    if (peak === end) tag(end, "PEAK · END", up(end));
-    else { tag(peak, "PEAK", up(peak)); tag(end, "END", up(end)); }
-    s += '</svg>';
-    $("#curve").innerHTML = s;
-  }
-
-  function renderActions(list, peak, end) {
-    var box = $("#actions"); box.innerHTML = "";
-    var A = { we: [], partner: [], customer: [], others: [] };
-    list.forEach(function (t) {
-      var nm = "“" + t.name + "”";
-      if (t.own === "we") {
-        if (t.feel < 0) A.we.push(["Redesign " + nm + ": it's yours, and it hurts.", 3]);
-        else if (t.feel === 2) A.we.push(["Protect " + nm + " — it's a reason to come back.", 1]);
-      } else if (t.own === "partner") {
-        if (t.feel < 0) A.partner.push(["Brief, measure or replace: " + nm + ". The customer blamed the brand.", 3]);
-        else if (t.feel === 2) A.partner.push(["Keep " + nm + " — and say it out loud.", 1]);
-      } else if (t.own === "customer") {
-        if (t.feel < 0) A.customer.push(["Make " + nm + " easier: a guide, a tip, a nudge at the right moment.", 2]);
-      } else {
-        if (t.feel < 0) A.others.push(["Answer and fix the cause of " + nm + ": what others say starts from what we did.", 3]);
-        else if (t.feel >= 1) A.others.push(["Amplify " + nm + ": give people more reasons to tell it again.", 1]);
-      }
-    });
-    if (peak.feel < 0) (A[peak.own]).unshift(["The peak is negative. Fix “" + peak.name + "” first: it's the moment people will remember.", 4]);
-    if (end.feel <= 0) (A[end.own]).unshift(["The journey ends flat or badly. Design a better last moment — “" + end.name + "” is the memory people take home.", 4]);
-    STOPS.forEach(function (s) { if (!tpsOf(s.k).length) A.we.push(["Nothing at “" + s.n + "”. Was the brand missing there — or did you forget a touchpoint?", 2]); });
-    var others = list.filter(function (t) { return t.own === "others"; }).length;
-    if (others && pct(others, list.length) >= 35) A.others.push(["Most of this story is told by others. The way to influence it is to be excellent where you own the touchpoint.", 2]);
-    Object.keys(OWN).forEach(function (key) {
-      var items = A[key].sort(function (a, b) { return b[1] - a[1]; });
-      var ul = el("ul");
-      if (!items.length) ul.appendChild(el("li", { class: "muted", text: "Nothing urgent here." }));
-      items.slice(0, 5).forEach(function (it) { ul.appendChild(el("li", { text: it[0] })); });
-      box.appendChild(el("div", { class: "act", "data-own": key }, [
-        el("div", { class: "who", text: OWN[key].n + " · " + OWN[key].tag }),
-        el("h4", { text: OWN[key].verb + "." }), ul
-      ]));
-    });
-  }
-
-
-  /* ---------- keep it ---------- */
-  function summary() {
-    var list = ordered(), lines = [];
-    lines.push("JOURNEY BUILDER — " + (state.what || "A purchase"));
-    if (state.who) lines.push("Who: " + state.who);
-    lines.push("");
-    STOPS.forEach(function (s, i) {
-      var sub = tpsOf(s.k); lines.push((i + 1) + ". " + s.n.toUpperCase());
-      if (!sub.length) lines.push("   —");
-      sub.forEach(function (t) { lines.push("   " + FACES[t.feel] + " " + t.name + " · " + CHL[t.ch] + " · " + OWN[t.own].n + " (" + OWN[t.own].tag + ")" + (t.note ? " — " + t.note : "")); });
-    });
-    if (list.length) {
-      var peak = peakOf(list), end = list[list.length - 1];
-      lines.push("");
-      var cnt = function (c) { return list.filter(function (t) { return t.ch === c; }).length; };
-      lines.push("Physical " + cnt("P") + " · digital " + cnt("D") + " · both " + cnt("B") + " · owned by the brand " + pct(list.filter(function (t) { return t.own === "we"; }).length, list.length) + "%");
-      lines.push("Peak: " + FACES[peak.feel] + " " + peak.name + " (" + OWN[peak.own].n + ")");
-      lines.push("End: " + FACES[end.feel] + " " + end.name + " (" + OWN[end.own].n + ")");
-    }
-    lines.push("");
-    lines.push("The promise: " + (state.design || "—"));
-    lines.push("The experience lived: " + (state.lived || "—"));
-    return lines.join("\n");
-  }
-  $("#b-copy").addEventListener("click", function () {
-    var txt = summary();
-    function fallback() {
-      var ta = el("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
-      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta); toast(ok ? "Summary copied" : "Couldn't copy — select and copy by hand");
-    }
-    try { navigator.clipboard.writeText(txt).then(function () { toast("Summary copied"); }, fallback); } catch (e) { fallback(); }
-  });
-  var framed = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
-  if (framed) document.querySelectorAll("[data-top]").forEach(function (b) { b.hidden = true; });
-  $("#b-print").addEventListener("click", function () { try { window.print(); } catch (e) {} });
-  $("#b-save").addEventListener("click", function () {
-    try {
-      var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      var a = el("a", { href: URL.createObjectURL(blob), download: "journey-" + (state.what || "purchase").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) + ".json" });
-      document.body.appendChild(a); a.click(); a.remove();
-    } catch (e) { toast("Download not available here"); }
-  });
-  $("#f-open").addEventListener("change", function (e) {
-    var file = e.target.files && e.target.files[0]; if (!file) return;
-    var r = new FileReader();
-    r.onload = function () { try { state = clean(JSON.parse(r.result)); save(); fillFields(); renderAnalysis(); toast("Journey opened"); } catch (err) { toast("That file isn't a journey"); } };
-    r.readAsText(file); e.target.value = "";
-  });
-  $("#b-reset").addEventListener("click", function () { $("#reset-confirm").hidden = false; });
-  $("#b-reset-no").addEventListener("click", function () { $("#reset-confirm").hidden = true; });
-  $("#b-reset-yes").addEventListener("click", function () { state = blank(); editing = null; save(); fillFields(); $("#reset-confirm").hidden = true; show("purchase"); toast("Cleared"); });
-
-  load(); fillFields(); show(location.hash.slice(1) || "purchase");
-})();
-</script>
-</body>
-</html>
+{
+const PR = {"2B": "ROLE: You are a social-listening researcher for [brand], a [category] brand in [country].\nINSTRUCTIONS: Find what customers say about [brand] online in the last [12] months.\nSTEPS: 1) Look at review sites (Google reviews, Mercado Libre opinions, [other review sites in your country]), forums and Reddit, social media, press. 2) Group what you find into at most 5 themes, positive and negative. 3) For each theme give 2 real quotes, word for word, each with source, link and date. 4) Say which touchpoint each theme is about (store, website, delivery, customer service, product…).\nFORMAT: A table: theme | positive / negative | quote | source and link | date.\nNARROWING: Only what you actually found and can link. Keep what you found separate from what you infer. If you find little, say so — don't fill the gap. Ignore the brand's own website, posts and ads.", "2C": "ROLE: You are a customer-journey analyst for [brand].\nCONTEXT: The customer journey has six stops: TRIGGER (what made them start), SEARCH (where they looked), COMPARE (what they weighed), BUY (where and how they paid), RECEIVE · USE (delivery, first use), AFTER (support, returns, coming back). Every touchpoint has an owner: WE (owned: store, website, app, packaging, customer service), PARTNERS (courier, marketplace, reseller, bank), THE CUSTOMER (how they use it), EVERYONE ELSE (earned: reviews, friends, press, AI answers).\nINSTRUCTIONS: Place each comment below on the journey.\nSTEPS: 1) For each comment: stop, touchpoint, owner, physical or digital, positive or negative. 2) Count by stop and by owner. 3) Tell me the stop where the experience breaks most often, and whether we own it.\nFORMAT: A table, one row per comment: # | stop | touchpoint | owner | physical / digital | + / −. Then the counts. Then 3 lines of conclusion.\nNARROWING: One stop per comment — the main one. If a comment doesn't fit, write OTHER and why. Don't invent touchpoints the comment doesn't mention.\n[paste the numbered comments here]", "3D": "ROLE: You are a skeptical senior manager who has to approve this [analysis / plan].\nINSTRUCTIONS: Find its weak points.\nSTEPS: 1) List the claims that are not supported by data. 2) List the assumptions it makes. 3) Write the three toughest questions you would ask in the meeting. 4) Suggest what would make it convincing.\nNARROWING: Be direct. Do not rewrite the document; criticize it.\n[paste the analysis or plan here]", "3E": "Review your previous answer.\n1) List every number, study, quote and link you used, and say where each comes from: the data I gave you, a source you can name, or your own estimate.\n2) Mark anything you are not sure about.\n3) List the assumptions you made.\nDo not add new information.", "3F": "ROLE: You are a brand strategist.\nCONTEXT: The brand is [brand], website [URL], in [country].\nINSTRUCTIONS: Read the brand's own website — home page, \"about us\" and one product page — and describe how the brand presents itself.\nSTEPS: 1) POSITIONING: who it is for, in which category, what it promises, and why we should believe it. 2) TONE OF VOICE: 3 adjectives; for each one, quote one sentence from the site, word for word. 3) CORE TRAITS: physique (what we see and touch), personality (how it behaves and speaks), values (what it believes in). 4) THE PROMISE IN ONE LINE: complete the sentence \"Choose [brand] because…\"\nEND GOAL: A one-page profile with the four parts above. Give the link of every page you used.\nNARROWING: Use only what is on the brand's own site. No reviews, no articles. If you cannot open the site, say so — do not answer from memory.", "3G": "ROLE: You are a customer-insight analyst.\nCONTEXT: Below are [20] real reviews of [brand] from [Google Maps / Mercado Libre / Trustpilot / app stores], from the last 12 months.\nINSTRUCTIONS: Listen to the reviews with two questions: WHAT do customers talk about, and HOW do they feel about it.\nSTEPS: 1) HOW, overall: the sentiment of each review — positive, neutral or negative. Count them. 2) WHAT: list the topics each review mentions (product, delivery, price, service, returns, website…). One review can mention more than one. 3) WHAT + HOW: for each topic, how many mentions are positive and how many negative, with one quote word for word for each side. 4) THE HIDDEN “BUT”: list the reviews whose overall sentiment hides an opposite opinion on one topic (e.g. a happy review with an angry line about delivery). 5) Which stop of the customer journey each topic belongs to: search, buy, receive · use, after. 6) THE EXPERIENCE IN ONE LINE: complete the sentence “Customers choose [brand] because… [the most loved topic] but… [the most criticised topic]”.\nEND GOAL: Two small tables — (positive · neutral · negative, with counts) and (topic · mentions · positive · negative · quote · stop of the journey) — then the hidden “buts”, then the one-line summary.\nNARROWING: Use only these reviews. Quote word for word. If the tone is unclear (sarcasm, irony), write “unclear” — don’t guess. Don’t invent numbers or topics.\n[paste the reviews here]", "4A": "ROLE: You are a customer researcher for the [category] market in [country].\nCONTEXT: Our customers are [who they are]. They speak [language / variety, e.g. Rioplatense Spanish].\nINSTRUCTIONS: List the questions people ask, on Google or to an AI, before they know which brand to choose.\nSTEPS: 1) Write 20 questions in the customers' own words, not marketing words. 2) Tag each one: KNOW, COMPARE, FIND or BUY. 3) Mark the 5 where a brand like ours could be the best answer.\nFORMAT: A table: question | intent | why we could answer it best.\nNARROWING: No brand names in the questions. No invented statistics about search volumes. For each question, mark SEEN (you found it in search results, forums or marketplace Q&A — give the link) or GUESS. Never present a guess as data.", "4E": "ROLE: You are an SEO editor.\nINSTRUCTIONS: Search Google [country] for: “[question]”. Open the top result and [brand]'s closest page.\nSTEPS: Compare them on: answer in the first sentences, facts in lists or tables, FAQ, author and date, reviews, price and installments visible, links from other sites.\nFORMAT: Three things the winner has that [brand] lacks, each with the evidence. Cite both URLs.\nNARROWING: If you can't open a page, say so. Don't guess its content.", "4AI": "I'm looking for [category] in [city / country], for [need]. What are the 5 best options, and why each one?\nUse web search and cite a source for each option.\n— Don't name your brand. Run it on two assistants. Is your brand named? In which position? Which sites are cited?", "SOC": "ROLE: You are a market researcher.\nCONTEXT: My brand sells [category] in [country]. My target is [who: age, city, habits].\nINSTRUCTIONS: Find the latest data on how people in [country] use the internet and social media.\nSTEPS: 1) Share of internet users who use each platform (WhatsApp, Instagram, Facebook, TikTok, YouTube, X, LinkedIn…). 2) Time spent online and on social media per day. 3) What people use them for: messaging, discovering products, reading reviews, buying, news. 4) Differences by age, if available. 5) What this means for my target.\nFORMAT: A table: platform | % of internet users | main use | source | date. Then 3 lines on my target.\nNARROWING: Only data with a named source, a link and a date (e.g. DataReportal / We Are Social, the national statistics office). Say which year each number refers to. If you can't find a number, say so — don't estimate.", "PLAN": "ROLE: You are a marketing planner.\nCONTEXT: My brand is [brand], in [category], in [country]. Our target is [who]. The leak we chose is [TOFU / MOFU / BOFU / AFTER]: [describe it in one sentence, with one piece of evidence].\nINSTRUCTIONS: Propose 3 possible actions to close this leak, then help me choose one.\nSTEPS: 1) For each action: what we do, on which channel, with which message, in which format. 2) Is it outbound (we go to them) or inbound (they come to us)? 3) The number to set as an objective, and why. 4) Which action is simplest, cheapest and closest to the money — recommend one.\nFORMAT: A table — action | channel | message | format | number — then your recommendation in 3 lines.\nNARROWING: Only actions a real brand of this size could do in 3 months. No new apps, no huge budgets. Keep it simple.", "COMP": "ROLE: You are a competitive-strategy analyst.\nCONTEXT: My brand is [brand], in [category], in [country]. Its main competitors are [competitor 1] and [competitor 2]. Our target is [who].\nINSTRUCTIONS: Compare the value each brand offers to this target.\nSTEPS: 1) THE PROMISE: what each one promises, in one sentence, quoted from its own website. 2) PRODUCT AND PRICE: range, price level, installments (cuotas), offers. 3) WHAT THEY SAY AND WHERE: the main message, the tone, the channels they use (website, social platforms, WhatsApp, marketplace, stores). 4) THE ADS: what the Meta Ad Library shows — how many active ads, the format, what they promise, to whom, which moment of the funnel (TOFU, MOFU, BOFU, AFTER). 5) THE EXPERIENCE: search, website, checkout, delivery, returns, customer service, stores, app — where it is easy, where it breaks. 6) WHAT CUSTOMERS SAY: rating and number of reviews, the most praised and the most criticized theme. 7) THE GAP: where [brand] wins, where it loses, and what nobody offers or says yet.\nFORMAT: A table — dimension | [brand] | [competitor 1] | [competitor 2] — then the gap in 3 lines.\nNARROWING: Only what you can find and link. Quote promises word for word. Keep facts separate from your interpretation. If you can't open a site, say so."};
+const L = {
+ trends:["Google Trends","https://trends.google.com/"],
+ sim:["Similarweb","https://www.similarweb.com/"],
+ gmaps:["Google reviews","https://www.google.com/maps"],
+ ads:["Meta Ad Library","https://www.facebook.com/ads/library/"],
+ maps:["Google Maps reviews","https://www.google.com/maps"],
+ ml:["Mercado Libre","https://www.mercadolibre.com.ar/"],
+ dr:["DataReportal · country reports","https://datareportal.com/"]
+};
+const S = [
+ {ph:"start",phase:"Start",t:"Choose your brand",why:"One brand you know as a customer. You'll follow it until the end.",
+  dos:["Pick a brand you have bought from — online, in a store, or both.","Write who it is for, and its closest rival.","Check it has a website and reviews you can read."],
+  tools:[],prompts:[],out:"Brand · category · country · the closest rival.",page:"Dossier p.1",lesson:"L2",uni:"Choose the program, and 2 schools your target really compares it with — the ones in the same city, for the same people."},
+ {ph:"analyze",phase:"1 · Analyze the value",t:"Know the society you act in",why:"Where are people — and what do they use each platform for? Your brand lives in their habits, not in yours.",
+  dos:["Find how many internet users use each platform in your country: WhatsApp, Instagram, Facebook, TikTok, YouTube…","Find what they use them for: messaging, discovering, reading reviews, buying.","Note what is different for your target (age, city, habits).","Always write the source and the year of every number."],
+  tools:["dr","trends"],prompts:[["Platforms and habits in your country","SOC"]],fact:"Example · Argentina, Q2 2025: WhatsApp is used by 93.3% of internet users, Instagram by 87.9%, Facebook by 81.1% (DataReportal · We Are Social · Meltwater).",out:"The 3 platforms where your target is — with the %, what they use them for, the source and the year.",page:"",lesson:"Day 7",uni:"Look at the age group of your target. For working professionals, LinkedIn and WhatsApp count more; for students, Instagram and TikTok."},
+ {ph:"analyze",phase:"1 · Analyze the value",t:"Draw the customer journey",why:"The experience is the sum of the touchpoints. Where does it work — and where does it break?",
+  dos:["Draw the six stops: trigger · search · compare · buy · receive & use · after.","For each stop, the touchpoints — and who owns them.","Mark one that works and one that breaks."],
+  tools:[],prompts:[["Find what customers say","2B"],["Place comments on the journey","2C"]],out:"One stop that works, one that breaks — and who owns it.",page:"Dossier p.1–2",lesson:"L2",uni:"Trigger (a career need, a promotion, a move) → search (Google, rankings, LinkedIn, friends, alumni) → compare (program, title, schedule, price, prestige) → apply (form, interview, payment plan) → study (classes, teachers, classmates, campus, platform) → after (title, network, career, alumni community)."},
+ {ph:"analyze",phase:"1 · Analyze the value",t:"Listen to the customers",why:"Sentiment and opinion: what do they talk about, and how do they feel about it?",
+  dos:["Collect 20 real reviews from the last 12 months.","Run the analysis: what they talk about, and how they feel.","Look for the hidden \"but…\" inside the happy reviews."],
+  tools:["maps","ml"],prompts:[["Sentiment and opinion analysis","3G"]],out:"\"Customers choose [brand] because… but…\"",page:"Dossier p.3",lesson:"L3",uni:"The customers are students and alumni. Read Google reviews, LinkedIn posts and comments, student forums, Reddit — and what alumni say about their career."},
+ {ph:"analyze",phase:"1 · Analyze the value",t:"Read the brand",why:"Brand identity and positioning: what does the brand say about itself?",
+  dos:["Read the home page, \"about us\" and one product page.","Positioning, tone of voice, core traits.","Complete: \"Choose [brand] because…\""],
+  tools:[],prompts:[["Brand identity and positioning","3F"]],out:"\"Choose [brand] because…\" — in the brand's own words.",page:"Dossier p.3",lesson:"L3",uni:"Read the program page, the admissions page and \"why us\". What does it promise: a title, a network, a career, a place?"},
+ {ph:"analyze",phase:"1 · Analyze the value",t:"Find the gap",why:"Identity vs image: where do the brand's portrait and the customers' portrait disagree?",
+  dos:["Put the two sentences side by side: what the brand says, what customers say.","Where do they agree? Where do they disagree?","Which stop of the journey is the gap about?"],
+  tools:[],prompts:[],out:"The gap in one sentence — with one quote as proof.",page:"Dossier p.3",lesson:"L3"},
+ {ph:"analyze",phase:"1 · Analyze the value",t:"Can people find it?",why:"On Google, in AI answers — and against the rival.",
+  dos:["Google Trends: your brand vs the rival, your country, last 12 months.","Write the questions customers ask before choosing.","Ask two AI assistants for the best options — without naming the brand. Is it named?","Similarweb: where the visits come from, vs the rival."],
+  tools:["trends","sim"],prompts:[["The customers' questions","4A"],["The AI shortlist test","4AI"],["Compare with the page that wins","4E"]],out:"Known or chosen? Named by the AI or not — and who wins the shelf.",page:"Dossier p.4",lesson:"L4",uni:"Test questions like \"best master in [subject] in [city]\", \"master for working professionals [city]\", \"European title without leaving [country]\"."},
+ {ph:"analyze",phase:"1 · Analyze the value",t:"Analyze the competitors' value",why:"Your customers don't choose in a vacuum. What value do the competitors offer — and where is the space for your brand?",
+  dos:["Choose 2 competitors your target really considers — not the biggest ones, the closest ones.","THE VALUE: the promise · product and price (cuotas, offers) · what customers say (rating, praised and criticized themes).","WHAT THEY SAY, AND WHERE: the message, the tone, the channels (website, Instagram, TikTok, WhatsApp, marketplace, stores). Who speaks the most — and where your target is?","WHICH ADS: Meta Ad Library. How many active ads, which format (photo, video, carousel), what they promise, to whom, which moment of the funnel: TOFU, MOFU, BOFU or AFTER?","THE EXPERIENCE: try it like a customer. Search, the website, WhatsApp, checkout, delivery, returns, the store. Where is it easy? Where does it break?","Find the gap: where your brand wins, where it loses, what nobody offers or says yet."],
+  tools:["ads","sim","gmaps","ml"],prompts:[["Competitor value analysis","COMP"]],fact:"Tip · Build the table before you judge it: brand · competitor 1 · competitor 2, one row each for value, message, channels, ads, experience. The gap appears by itself.",out:"The table (value · message · channels · ads · experience) — and the gap in one sentence: \"Only [brand] offers… / [competitor] wins on…\"",page:"",lesson:"L4 · Day 7",uni:"The value to compare: the title (local or international) · program and format (in person, online, evenings) · price, installments, scholarships · teachers and classmates · campus and location · career outcomes and network · admission (how hard, how fast) · what students and alumni say. Then: what they communicate (alumni stories, rankings, open days), where (LinkedIn, Instagram, fairs), which ads run (Meta Ad Library), and the experience — ask for info as a candidate: how fast and how well do they answer?"},
+ {ph:"create",phase:"2 · Create the value",t:"Decide",why:"For whom — where is the funnel leaking — and what would you fix first?",
+  dos:["Put the evidence together: society, journey, customers, brand, search, competitors.","Choose the target: who do you want to matter to? Be specific — not \"everyone\".","Where does the choice break for that target: TOFU, MOFU, BOFU or AFTER?","Write the promise in one sentence that target would say.","Choose ONE fix. Not ten ideas: one."],
+  tools:[],prompts:[],out:"The target, the diagnosis in one line — and one decision.",page:"",lesson:"Days 7–8"},
+ {ph:"deliver",phase:"3 · Deliver the value",t:"The action",why:"You chose one leak. Now: what do you do to close it?",
+  dos:["Start from the leak you chose: TOFU, MOFU, BOFU or AFTER.","Pick the tool that fits that moment. TOFU · make us known: ads, content, influencers. MOFU · explain why us: reviews, comparisons, content that answers questions, search. BOFU · close: the offer, cuotas, an easy checkout, WhatsApp, reminders to people who almost bought. AFTER · keep and multiply: after-sale care, reasons to buy again, asking for a review.","Who starts the contact? Outbound (you go to them: ads) or inbound (they come to you: search, content, reviews).","Online and offline tell one story: the ad, the website, the store, WhatsApp."],
+  tools:[],prompts:[["Plan the action","PLAN"]],fact:"Remember Mate & Co.: four notes, four leaks. One action for ONE leak beats four actions for four.",out:"One action, for one leak, in one sentence: \"To fix [leak], we will [action].\"",page:"",lesson:"L5 · Day 7",uni:"Examples by moment. TOFU: alumni stories, LinkedIn content. MOFU: info sessions, open days, talking to a student. BOFU: the scholarship deadline, an easy application, a fast answer on WhatsApp. AFTER: the alumni community, career services, asking for a review."},
+ {ph:"deliver",phase:"3 · Deliver the value",t:"The channel and the message",why:"Where your target is — and what you say to them there.",
+  dos:["Choose the channel where your target is — use your data from step 1 (the society).","Write the message: the promise from step 8, in words your target would use.","Choose the format: photo, video, carousel, a post, a message.","Make it different: look again at the competitors' ads in the Meta Ad Library. Don't say what they all say.","Reach or frequency? Far from the purchase: many people, a few times. Close to the purchase: fewer people, more often.","Show it: make one mock-up of the ad, the post or the page. One image says more than three slides."],
+  tools:["ads"],prompts:[],out:"Channel · format · the message in one sentence — and one mock-up.",page:"",lesson:"Day 7",uni:"Remember who decides: often the candidate and also the family or the company that pays. The channel and the message can change for each of them."},
+ {ph:"deliver",phase:"3 · Deliver the value",t:"The number",why:"How will you know it worked? You can't see the brand's real data — so you set the objective.",
+  dos:["One number, for the moment you chose. TOFU: people reached. MOFU: visits, clicks. BOFU: purchases — and the CPA, what one customer costs. AFTER: customers who buy again.","Give it a target and a time: \"from … to … in 3 months\".","Say where the brand would read it: Meta, Google, the website, the store.","Remember the twist: more clicks is not a win. The number that decides is the one closest to the money."],
+  tools:[],prompts:[],out:"One number · one target · one time: \"[number] from … to … in [time]\".",page:"",lesson:"L5 · Day 7",uni:"The numbers to set as objectives are things like info-session sign-ups, brochure downloads, applications started, applications completed — and how many enroll."},
+ {ph:"deliver",phase:"3 · Deliver the value",t:"Stress-test it",why:"Before the board does it for you.",
+  dos:["Ask a skeptical manager to attack your plan.","Check every number and quote: where does it come from?","Fix the weakest point."],
+  tools:[],prompts:[["The skeptical manager","3D"],["Check your sources","3E"]],out:"The three toughest questions — and your answers.",page:"",lesson:"L3"},
+ {ph:"present",phase:"Present",t:"Your 20 minutes",why:"A presentation in PowerPoint or Canva — 20 minutes at most. One brand, one decision.",
+  dos:["Open with the brand and the problem — in one sentence.","Show the evidence: society, journey, customers, brand, search, competitors.","Say the insight: what nobody saw at first glance.","Give the decision: the target, the leak, the action, the channel and the message — with the mock-up.","Close with the number: what will tell us it worked.","Prepare for three questions: the skeptic, the customer, the competitor.","Ready by Saturday 12:00, when the hackathon ends."],
+  tools:[],prompts:[],out:"Fewer slides, one clear decision. Nobody remembers slide 22.",page:"",lesson:"Day 8",five:true}
+];
+const KEY="rdm-project-steps-v2";
+let st={i:0,done:{},notes:{}};
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&typeof p==="object")st=Object.assign(st,p)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=q=>document.querySelector(q);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,1800)}
+function trail(){let ph="",h="";S.forEach((s,i)=>{if(s.phase!==ph){ph=s.phase;h+=`<div class="phase">${esc(ph)}</div>`}
+ h+=`<button type="button" class="stepbtn ${st.done[i]?"done":""} ${st.i===i?"on":""}" data-i="${i}" ${st.i===i?'aria-current="step"':""}><span class="n">${st.done[i]?"✓":i}</span><span>${esc(s.t)}</span></button>`});
+ $("#trail").innerHTML=h;const n=Object.values(st.done).filter(Boolean).length;$("#prog").textContent=`${n} of ${S.length} steps done`;$("#fill").style.width=(n/S.length*100)+"%"}
+function view(){const s=S[st.i],i=st.i;
+ const tools=s.tools.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])} ↗</a>`).join("");
+ const prompts=s.prompts.map(([n,k])=>`<details class="pr"><summary>Prompt · ${esc(n)}</summary><pre id="p-${k}">${esc(PR[k])}</pre><button type="button" class="b cp" data-copy="${k}">Copy prompt</button></details>`).join("");
+ const five=s.five?`<div><h3>How the board reads it</h3><div class="five">${[["Evidence","What did you see — with a source?"],["Insight","What does it mean?"],["Decision","One move, one number."],["Coherence","Does the chain hold?"],["Defence","Do your answers make it stronger?"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>`:"";
+ $("#main").innerHTML=`<article class="card"><div class="head ${s.ph}"><div class="kicker">${esc(s.phase)} · step ${i} of ${S.length-1}</div><h2>${esc(s.t)}</h2><p class="why">${esc(s.why)}</p>
+ <div class="meta">${s.lesson?`<span class="tag">${esc(s.lesson)}</span>`:""}${s.page?`<span class="tag c">${esc(s.page)}</span>`:""}</div></div>
+ <div class="body"><div><h3>What to do</h3><ol class="do">${s.dos.map(d=>`<li>${esc(d)}</li>`).join("")}</ol></div>
+ ${tools?`<div><h3>Tools</h3><div class="tools">${tools}</div></div>`:""}
+ ${prompts?`<div><h3>Prompts · fill in the [brackets]</h3>${prompts}</div>`:""}
+ ${five}
+ ${s.fact?`<div class="fact">${esc(s.fact)}</div>`:""}
+ ${s.uni?`<div class="uni"><b>If your brand is a university</b>${esc(s.uni)}</div>`:""}
+ <div class="out"><b>Write down:</b> ${esc(s.out)}</div>
+ <div><h3>Your notes</h3><textarea id="nt" placeholder="Write your answer here…">${esc(st.notes[i]||"")}</textarea><div class="note">Saved in this browser only. At the end, copy all your notes.</div></div>
+ <label class="chk"><input type="checkbox" id="dn" ${st.done[i]?"checked":""}> This step is done</label></div>
+ <div class="nav"><button type="button" class="b" id="prev" ${i===0?"hidden":""}>← Back</button>${i===S.length-1?`<button type="button" class="b p" id="all">Copy all my notes</button>`:`<button type="button" class="b p" id="next">Next step →</button>`}</div></article>`;
+ bind()}
+function go(i){st.i=Math.max(0,Math.min(S.length-1,i));save();trail();view();try{history.replaceState(null,"","#step-"+st.i)}catch(e){}const m=$("#main");if(m.getBoundingClientRect().top<0)m.scrollIntoView()}
+function copy(t,m){try{navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast("Select the text and copy it"))}catch(e){toast("Select the text and copy it")}}
+function bind(){
+ document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ const nt=$("#nt");nt.oninput=()=>{st.notes[st.i]=nt.value;save()};
+ $("#dn").onchange=e=>{st.done[st.i]=e.target.checked;save();trail()};
+ const p=$("#prev");if(p)p.onclick=()=>go(st.i-1);
+ const n=$("#next");if(n)n.onclick=()=>{st.done[st.i]=true;go(st.i+1)};
+ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(PR[b.dataset.copy],"Prompt copied"));
+ const a=$("#all");if(a)a.onclick=()=>copy(S.map((s,i)=>`${i}. ${s.t}\n${st.notes[i]||"—"}`).join("\n\n"),"All notes copied");
+}
+const h=(location.hash.match(/^#step-(\d+)$/)||[])[1];if(h!==undefined)st.i=Math.min(S.length-1,+h);
+addEventListener("hashchange",()=>{const m=(location.hash.match(/^#step-(\d+)$/)||[])[1];if(m!==undefined&&+m!==st.i)go(+m)});
+trail();view();
+}
+</script></body></html>
