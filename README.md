@@ -1,12 +1,9 @@
-# Your project, step by step
+# Journey Builder
 
-Retail & Digital Marketing · University of Bologna · Argentina 2026 · Barbara Lorenzini
+Trace a purchase, touchpoint by touchpoint: physical, digital or both, who owns it, how it felt — and what brand it adds up to.
 
-An interactive guide for the final project: from choosing the brand to the 15-minute presentation,
-following the marketing process — analyze the value, create the value, deliver the value.
+One self-contained page: open `index.html` in a browser. Nothing is sent anywhere; the journey is saved only in the browser.
 
-## Publish on GitHub Pages
-1. Create a public repository named `project-steps`.
-2. Upload `index.html` and this README.
-3. Settings → Pages → Deploy from a branch → `main` / root → Save.
-4. Live at https://parliamodimarketing.github.io/project-steps/
+To publish: Settings → Pages → Deploy from a branch → main → / (root).
+
+Barbara Lorenzini · from point of sale to point of experience
